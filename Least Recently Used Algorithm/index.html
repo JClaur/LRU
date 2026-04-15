@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Least Recently Used (LRU) Algorithm</title>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/table.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Intro -->
+    <header class="hero">
+      <h1>Least Recently Used (LRU) Algorithm</h1>
+      <p>
+        Least Recently Used (LRU) is a page replacement algorithm that removes the page that has
+        gone unused for the longest time whenever memory is full and a new page must be loaded.
+      </p>
+    </header>
+
+    <!-- Feedback -->
+    <div id="sampleNote" class="sample-note hidden" role="status"></div>
+    <div id="alert" class="alert hidden" role="alert"></div>
+
+    <!-- Controls -->
+    <section class="card controls">
+      <div class="control-row">
+        <div class="field field-compact">
+          <label for="frameCount">Frame Count (1-10)</label>
+          <input id="frameCount" type="number" min="1" max="10" placeholder="e.g. 3" />
+        </div>
+
+        <div class="field field-wide">
+          <label for="pageSequence">Page Sequence</label>
+          <input
+            id="pageSequence"
+            type="text"
+            placeholder="e.g. 7 0 1 2 0 3 0 4 2 3 0 3 2 or A B C A D A B"
+          />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <select id="sampleSelect" class="secondary-select">
+          <option value="" disabled selected>Load Sample...</option>
+          <option value="classic-3">Classic 3 Frames</option>
+          <option value="numbers-demo">Numbers Demo</option>
+          <option value="mostly-faults">Mostly Faults</option>
+        </select>
+        <button id="runBtn" disabled>Run</button>
+        <button id="resetBtn" class="ghost">Reset</button>
+      </div>
+    </section>
+
+    <!-- Simulation Output -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Output</h2>
+        <p>
+          This table traces each page reference and shows only the frame affected at each step,
+          using <code>*</code> to mark page hits.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <tbody id="stepsBody">
+            <tr>
+              <td class="placeholder">
+                Run the system to show the LRU page replacement steps.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Run Summary -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Summary</h2>
+        <p>This section reports the total number of page hits and page faults for the current run.</p>
+      </div>
+      <div id="summaryCards" class="summary-grid">
+        <div class="placeholder-card">No results yet.</div>
+      </div>
+    </section>
+
+    <!-- Learning Notes -->
+    <details class="card info-card info-dropdown">
+      <summary class="info-summary">
+        <h2>How LRU Works</h2>
+      </summary>
+      <div class="info-content">
+        <p>
+          A page hit happens when the referenced page is already in one of the frames. In the table,
+          that frame shows <code>*</code> for the matching reference column.
+        </p>
+        <p>
+          A page fault happens when the page is not in memory. If an empty frame exists, the page is
+          loaded there. If all frames are full, the least recently used page is replaced, and the
+          affected frame shows the new page value in that column.
+        </p>
+        <p>
+          The algorithm tracks when each frame was last used so the oldest access is always the next
+          victim. Ties are broken by choosing the lower frame index for deterministic results.
+        </p>
+      </div>
+    </details>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/dom.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/lru.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

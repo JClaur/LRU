@@ -1,0 +1,25 @@
+@media (max-width: 780px) {
+  .app {
+    margin-top: 20px;
+    padding: 0 14px 32px;
+  }
+
+  .hero {
+    padding: 18px;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .field-compact,
+  .field-wide,
+  .secondary-select {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  table {
+    min-width: 520px;
+  }
+}

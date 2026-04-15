@@ -1,0 +1,12 @@
+:root {
+  --card: #ffffff;
+  --ink: #1d1a17;
+  --muted: #61564c;
+  --accent: #0f4c81;
+  --border: #e1d6c8;
+  --success: #1c6b3a;
+  --warning: #8a4f12;
+  --error: #b4342b;
+  --shadow: 0 10px 28px rgba(29, 26, 23, 0.12);
+  --radius: 16px;
+}

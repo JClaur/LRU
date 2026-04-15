@@ -1,0 +1,14 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ede5db;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Tahoma", sans-serif;
+}
+
+.hidden {
+  display: none;
+}
